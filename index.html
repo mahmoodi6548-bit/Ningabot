@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نینجا | Ninga Shopping Bot</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --bg-color: #05050a;
+            --primary-purple: #8a2be2;
+            --primary-blue: #00bfff;
+            --neon-purple: #b026ff;
+            --neon-blue: #00e5ff;
+            --text-color: #f0f0f0;
+            --glass-bg: rgba(15, 10, 25, 0.6);
+            --glass-border: rgba(138, 43, 226, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 0;
+            background-image: radial-gradient(circle at 50% 0%, rgba(138, 43, 226, 0.15) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 520px;
+            width: 95%;
+            padding: 35px 25px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 
+                        inset 0 0 20px rgba(138, 43, 226, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* خط نئونی بالای کادر */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+            box-shadow: 0 0 15px var(--neon-purple);
+        }
+
+        .logo-title {
+            font-size: 2.6rem;
+            font-weight: 900;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(176, 38, 255, 0.3));
+        }
+
+        .subtitle { font-size: 1rem; color: #aaa; margin-bottom: 25px; letter-spacing: 1px; }
+
+        .intro-text { 
+            font-size: 1rem; 
+            line-height: 1.8; 
+            margin-bottom: 30px; 
+            color: #ccc; 
+            padding: 0 10px;
+        }
+        .intro-text span { 
+            color: var(--neon-purple); 
+            font-weight: bold; 
+            text-shadow: 0 0 10px rgba(176, 38, 255, 0.5);
+        }
+
+        /* بخش ویژگی‌ها */
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 35px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start; /* تغییر: چیدمان از راست به چپ */
+            gap: 15px; /* فاصله بین آیکون و متن */
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: default;
+        }
+
+        .feature-item:hover {
+            background: rgba(138, 43, 226, 0.15);
+            border-color: var(--neon-purple);
+            transform: translateX(-5px); /* افکت حرکت به سمت چپ در هاور */
+            box-shadow: 0 5px 20px rgba(138, 43, 226, 0.3);
+        }
+
+        .feature-text { 
+            font-size: 0.95rem; 
+            font-weight: 500; 
+            text-align: right;
+            flex-grow: 1;
+            color: #e0e0e0;
+            transition: color 0.3s;
+        }
+
+        .feature-item:hover .feature-text {
+            color: #fff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+        }
+
+        /* استایل آیکون ها */
+        .feature-icon-svg {
+            width: 26px;
+            height: 26px;
+            fill: none;
+            stroke: var(--primary-blue);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 4px var(--primary-blue));
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .feature-item:hover .feature-icon-svg {
+            stroke: var(--neon-purple);
+            filter: drop-shadow(0 0 8px var(--neon-purple));
+            transform: scale(1.1);
+        }
+
+        .slogan { 
+            font-size: 1.2rem; 
+            font-weight: bold; 
+            margin-bottom: 25px; 
+            color: #fff; 
+            text-shadow: 0 0 15px rgba(176, 38, 255, 0.6);
+            padding: 10px;
+            border-top: 1px dashed rgba(138, 43, 226, 0.3);
+            border-bottom: 1px dashed rgba(138, 43, 226, 0.3);
+        }
+
+        .btn-telegram {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            background: linear-gradient(45deg, #7a00ff, #00bfff);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.4);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-telegram::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+
+        .btn-telegram:hover::after {
+            opacity: 1;
+            left: 100%;
+        }
+
+        .btn-telegram:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 25px rgba(176, 38, 255, 0.6), 0 0 15px rgba(0, 191, 255, 0.6); 
+        }
+
+        /* کادر بنر */
+        .banner-container {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .banner-container:hover {
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
+            border-color: var(--neon-purple);
+        }
+
+        .banner-img { 
+            width: 100%; 
+            height: auto; 
+            display: block; 
+            transition: transform 0.5s ease;
+        }
+
+        .banner-container:hover .banner-img {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="logo-title">🥷 نینجا</h1>
+        <div class="subtitle">Ninga Shopping Bot | قدرت، سرعت، اطمینان</div>
+        <p class="intro-text">با <span>نینجا</span>، خرید سرویس‌های وایرگارد سریع‌تر، آسان‌تر و مطمئن‌تر از همیشه است!</p>
+
+        <div class="features">
+            <!-- آیکون ها حالا اول (سمت راست) قرار گرفتند -->
+            <div class="feature-item">
+                <svg class="feature-icon-svg" viewBox="0 0 24 24">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span class="feature-text">دسترسی به فروشگاه رسمی NINGA</span>
+            </div>
+            
+            <div class="feature-item">
+                <svg class="feature-icon-svg" viewBox="0 0 24 24">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span class="feature-text">ثبت سفارش سریع و آسان</span>
+            </div>
+            
+            <div class="feature-item">
+                <svg class="feature-icon-svg" viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span class="feature-text">اطمینان از کیفیت و امنیت خرید</span>
+            </div>
+            
+            <div class="feature-item">
+                <svg class="feature-icon-svg" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span class="feature-text">تجربه خرید ساده و بدون دردسر</span>
+            </div>
+            
+            <div class="feature-item">
+                <svg class="feature-icon-svg" viewBox="0 0 24 24">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                </svg>
+                <span class="feature-text">پشتیبانی حرفه‌ای و پاسخ‌گویی سریع</span>
+            </div>
+        </div>
+
+        <div class="slogan">🔥 نینجا؛ قدرت، سرعت و اطمینان در یک ربات!</div>
+
+        <a href="https://t.me/Ninga_wire_bot" target="_blank" class="btn-telegram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21.9323 3.31258L2.42766 10.8217C1.76644 11.0865 1.70192 11.9931 2.32301 12.3534L6.91069 14.8136L19.0942 5.98747C19.4022 5.76284 19.7267 6.14553 19.4536 6.41285L10.1033 15.582L9.83675 20.2338C9.78707 21.0782 10.7984 21.5129 11.3925 20.9118L14.3694 17.8958L19.0193 21.4621C19.6713 21.9536 20.6134 21.5798 20.7537 20.7751L23.5237 4.64124C23.6836 3.76106 22.8295 3.02326 21.9323 3.31258Z" fill="white"/>
+            </svg>
+            ورود به ربات تلگرام
+        </a>
+
+        <div class="banner-container">
+            <!-- عکس بنر رو با نام banner.jpg کنار فایل html ذخیره کنید -->
+            <img src="banner.jpg" alt="بنر نینجا" class="banner-img" onerror="this.style.display='none'">
+        </div>
+    </div>
+</body>
+  </html>
